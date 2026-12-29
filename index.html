@@ -1,106 +1,160 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BuyOrRegret AI • Purchase check</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f7f1;color:#183b33;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:white;border-bottom:1px solid #e1e6dd}
-.bar,.row,.metrics,strong,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bar{max-width:1120px;padding:17px 24px;margin:auto}
-strong{font-size:21px;letter-spacing:-.8px;gap:7px}
-small,.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.6px}
-small{background:#dcf8b2;border-radius:6px;padding:3px 6px;letter-spacing:1px}
-button,input,select{font:inherit;color:inherit;border-radius:10px}
-button{padding:10px 15px;border:0;background:#edf2eb;cursor:pointer;font-size:14px;font-weight:600}
-nav button,.link{background:none}
-button:hover,nav button[aria-current=true]{background:#e2f0df}
-main{max-width:1030px;margin:auto;padding:38px 24px}
+[hidden]{display:none!important}
+:root{--ink:#191933;--violet:#6741db;--line:#e5e4f0;--muted:#696a84}
+body{margin:0;background:radial-gradient(ellipse at 90% 0%,#eae7ff,transparent 43%),#f7f8fc;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.row,.metrics,strong,nav,h2,button,.privacy,.reading,.cash{display:flex;align-items:center;gap:9px}
+.bar,.row{justify-content:space-between}
+.bar,main{max-width:1150px;padding:0 30px;margin:auto}
+.bar{min-height:76px}
+strong{font-size:22px;letter-spacing:-1px;gap:6px}
+i{display:inline-flex;align-items:center;justify-content:center}
+i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo{background:linear-gradient(145deg,#8865ff,#512cc3);color:white;width:38px;height:38px;border-radius:12px;margin-right:4px;box-shadow:0 4px 8px #5635ce25}
+.logo svg{width:25px;height:25px}
+small,.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.4px}
+small{color:var(--violet);background:#f0ebff;border-radius:7px;padding:3px 7px;letter-spacing:.6px}
+button,input,select{font:inherit;color:inherit;border-radius:11px}
+button{padding:10px 14px;border:0;background:#f1f0fa;cursor:pointer;font-size:14px;font-weight:600;justify-content:center;transition:background .16s,transform .16s}
+button:disabled{opacity:.62;cursor:default}
+nav button,.link{background:none;color:var(--muted)}
+button:enabled:hover,nav button[aria-current=true]{background:#f0ecff;color:var(--violet)}
+button:active{transform:scale(.98)}
+.privacy,#mode{font-size:13px;color:#65647e;font-weight:500}
+.privacy svg{width:15px}
+main{padding-top:34px;padding-bottom:28px}
 h1,h2,p{margin:0}
-h1{font-size:clamp(36px,5vw,54px);letter-spacing:-2px;line-height:1.2;margin:5px 0}
-h2{font-size:21px;letter-spacing:-.5px}
-p{color:#5c7069;margin-bottom:24px}
-.grid,.pair{display:grid;grid-template-columns:1.17fr 1fr;gap:24px}
-.card,dialog{border-radius:22px;background:white;padding:28px;border:1px solid #dfe5dc;box-shadow:0 6px 20px #29482c06;min-width:0}
-.link{font-size:13px;text-decoration:underline;padding:4px}
-label{display:block;margin-top:19px;font-size:14px;font-weight:600;min-width:0}
-input,select{display:block;width:100%;background:#fafbf8;border:1px solid #d8e0d8;padding:11px;margin-top:7px;font-size:16px;font-weight:400}
-.pair{grid-template-columns:1fr 1fr;gap:16px}
-output{float:right;color:#397555}
-input[type=range]{accent-color:#1c684f;padding:0;margin:14px 0 4px}
-aside.card{background:#123e33;color:white;display:flex;flex-direction:column}
-aside small{background:#30584e;color:#dbfcae}
-.dial{width:205px;position:relative;margin:22px auto 6px;text-align:center}
-.dial svg{display:block;fill:none;stroke:#3b6155;stroke-width:14;stroke-linecap:round}
-#meter{stroke:#d4fc88;transition:stroke-dasharray .3s}
-.dial div{position:absolute;bottom:-8px;width:100%;color:#c6dbd1;font-size:14px}
-#score{font-size:50px;letter-spacing:-2px;color:white}
-#verdict{text-align:center;font-size:24px}
-.metrics{margin:18px 0;border-block:1px solid #416457;padding:14px 0;color:#c1d8ce;font-size:13px}
-.metrics div{width:50%}
-.metrics b{display:block;font-size:19px;color:white}
-aside .eyebrow{color:#b6d0c7}
-ul{font-size:14px;padding-left:18px;margin:8px 0 22px}
-li::marker{color:#ccfa87}
-.primary{margin-top:auto;background:#d4fc88;color:#123e33;font-size:16px;padding:13px}
-.primary:hover{background:#e2ffad}
-.primary span{float:right;font-size:18px}
-.note{text-align:center;margin:18px 0;font-size:13px}
-article{max-width:740px}
-article p{margin-top:8px}
+h1{font-size:clamp(34px,4vw,45px);letter-spacing:-1.9px;line-height:1.22;margin-bottom:5px}
+h1 span,h2 i,.link{color:var(--violet)}
+#mode{background:#ffffffbc;border:1px solid #dedbf1;border-radius:22px;padding:7px 13px;white-space:nowrap}
+#mode:before{content:"";display:inline-block;background:#199e79;width:7px;height:7px;border-radius:100%;margin-right:8px;box-shadow:0 0 0 3px #dcf6ed}
+h2{font-size:20px;letter-spacing:-.55px}
+h2 i svg{width:22px;height:22px}
+p{color:var(--muted)}
+.grid,.pair,#scenarios{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+.grid,#summary,article{margin-top:25px}
+.card,dialog,#scenarios button{border-radius:22px;background:white;padding:26px 29px;border:1px solid var(--line);box-shadow:0 5px 14px #28205c06;min-width:0}
+.link{font-size:13px;padding:5px}
+.link svg{width:16px}
+label,fieldset{display:block;margin:18px 0 0;font-size:14px;font-weight:600;min-width:0}
+input,select,.cash{display:block;width:100%;background:white;border:1px solid #dcdde9;padding:11px 13px;margin-top:7px;font-size:15px;font-weight:450;min-width:0}
+.cash{display:flex;border-radius:11px;color:#74738f;padding:0 13px}
+.cash input{border:0;padding-inline:0;color:var(--ink);margin:0;outline:none}
+input:focus,.cash:focus-within,select:focus{outline:2px solid #8361ec;outline-offset:1px}
+.cash input:focus{outline:none}
+.pair{grid-template-columns:1fr 1fr;gap:18px}
+output{float:right;color:var(--violet);background:#f1edff;padding:2px 8px;border-radius:6px;font-size:13px}
+input[type=range]{accent-color:var(--violet);padding:0;margin:15px 0 0;cursor:pointer}
+fieldset,legend{padding:0;border:0}
+.segments{display:flex;border-radius:12px;gap:5px;margin-top:8px;padding:4px;background:#f4f4fa}
+.segments label{flex:1;cursor:pointer;color:var(--muted);text-align:center;margin:0;padding:8px 0;border-radius:9px;font-size:13px}
+.segments input{position:absolute;width:1px;opacity:0}
+.segments label:has(:checked){color:var(--violet);background:white;box-shadow:0 1px 5px #29214922}
+.segments label:focus-within{outline:2px solid var(--violet)}
+aside.card{background:radial-gradient(ellipse at 100% 0,#6243b9,transparent 62%),linear-gradient(150deg,#302760,#1b1a3b 83%);color:white;display:flex;flex-direction:column;box-shadow:0 10px 26px #30246024;position:relative;overflow:hidden;border:none}
+aside:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(ellipse 75% 65% at 110% -14%,transparent 0 10px,#fff1 11px,transparent 12px);mask-image:linear-gradient(220deg,black,transparent 48%)}
+aside small{background:#ffffff18;color:#f2edff;font-size:10px}
+aside h2 i{color:#d4baff}
+.reading{gap:22px;margin:auto 0;padding:14px 0}
+.dial{width:39%;max-width:166px;flex:none;position:relative;text-align:center}
+.dial svg{width:100%;display:block;fill:none;stroke:#ffffff22;stroke-width:11;stroke-linecap:round;transform:rotate(-90deg)}
+#meter{transition:stroke-dasharray .35s}
+.dial div{position:absolute;top:50%;transform:translateY(-50%);width:100%;color:#d0cbea;font-size:13px}
+#score{display:block;font-size:clamp(36px,4vw,49px);font-weight:650;letter-spacing:-2px;line-height:1.1;color:white}
+#verdict{font-size:26px;line-height:1.15;letter-spacing:-.8px}
+#hint{margin-top:9px;font-size:14px;color:#dedaf4}
+.metrics{border-radius:14px;background:#ffffff0e;border:1px solid #ffffff15;padding:13px 0;color:#d1cdea;font-size:13px}
+.metrics div{width:50%;padding-left:18px;overflow-wrap:anywhere}
+.metrics div+div{border-left:1px solid #ffffff30}
+.metrics b{display:block;font-size:20px;color:white}
+aside .eyebrow{color:#c0b9e1;margin-top:20px}
+ul{font-size:14px;padding-left:18px;margin:8px 0 20px;line-height:1.8}
+li::marker{color:#c6aeff}
+.primary{margin-top:auto;background:#fff;color:#402985;font-size:15px;padding:13px}
+.primary span{font-size:20px;line-height:1}
+.lab{margin:29px 0 4px}
+#scenarios{grid-template-columns:repeat(3,1fr);margin-top:16px;gap:16px}
+#scenarios button{display:grid;text-align:left;grid-template-columns:40px 1fr;gap:4px 13px;padding:19px;border-radius:17px;font-size:15px}
+#scenarios button:enabled:hover{border-color:#9379f0;background:white;transform:translateY(-2px)}
+#scenarios span,#scenarios em{grid-column:2;color:var(--muted);font-weight:450;font-size:13px}
+#scenarios em{color:#5f3aca;font-weight:650;font-style:normal}
+#scenarios i{grid-row:1/3;background:#efeaff;color:var(--violet);padding:10px;border-radius:12px}
+#scenarios button:nth-child(2) i{background:#fff1dd;color:#ad6007}
+#scenarios button:last-child i{background:#dcf7f0;color:#107f68}
+.note{text-align:center;margin:24px 0;font-size:13px}
+article{max-width:780px}article p{margin:8px 0 20px}
+#summary b{display:block;font-size:21px;margin-top:5px;color:var(--violet)}
+.filters{margin:20px 0}.filters select{max-width:190px;margin:0}
 #entries .card{margin-top:14px;overflow-wrap:anywhere}
-#entries button,dialog button{margin:6px 7px 0 0}
-#entries button[aria-pressed=true]{background:#163f34;color:white}
-dialog::backdrop{background:#123e3366}
-@media(max-width:760px){
-.grid{grid-template-columns:1fr}.bar{flex-direction:column;padding:12px 4px}nav{gap:0}nav button{font-size:13px;padding:9px}main{padding:25px 14px}.card{padding:19px}.pair{gap:10px}label{font-size:13px}.row{flex-wrap:wrap}h2{font-size:19px}}
-@media(max-width:380px){.pair{grid-template-columns:1fr;gap:0}}
+#entries button,dialog button{display:inline-flex;margin:12px 7px 0 0}
+#entries button[aria-pressed=true]{background:var(--violet);color:white}
+dialog::backdrop{background:#18163270}
+@media(max-width:940px){.privacy{display:none}.grid{grid-template-columns:1fr 1fr;gap:15px}.card{padding:21px}.reading{gap:12px}.pair{gap:10px}#scenarios button{padding:13px;gap:5px}}
+@media(max-width:800px){
+.grid,#scenarios{grid-template-columns:1fr}.bar{flex-direction:column;padding:14px 4px 8px;gap:12px}nav{gap:0}nav button{font-size:13px;padding:9px}nav i,#mode{display:none}main{padding:25px 16px;max-width:600px}.card{padding:20px}label,legend{font-size:13px}.row{flex-wrap:wrap}h2{font-size:19px}#verdict{font-size:22px}#scenarios button{gap:4px 14px;padding:16px}.segments label{font-size:12px}.filters select{width:45%}.filters button{font-size:12px}}
+@media(max-width:380px){.pair{grid-template-columns:1fr;gap:0}nav button{font-size:12px;padding:7px}.reading{flex-direction:column;text-align:center}#verdict{justify-content:center}}
 
 </style>
 </head>
 <body>
 <header><div class="bar">
-<strong><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#163f34"/><path d="M9 13h18l1 15H8zM14 15V11a4 4 0 018 0v4M14 20l3 3 5-5" stroke="#d6ff86" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>BuyOrRegret <small>AI</small></strong>
-<nav><button data-tab="check">Check purchase</button><button data-tab="journal">Journal</button><button data-tab="about">How it works</button></nav>
+<strong><i class="logo" data-icon="bag"></i>BuyOrRegret <small>AI</small></strong>
+<nav><button data-tab="check"><i data-icon="grid"></i>Purchase check</button><button data-tab="journal"><i data-icon="book"></i>Journal</button><button data-tab="about"><i data-icon="info"></i>How it works</button></nav>
+<span class="privacy"><i data-icon="lock"></i>Private by design</span>
 </div></header>
 <main>
 <section id="check">
-<div class="eyebrow">PURCHASE CHECK</div>
-<h1>Worth the spend?</h1>
-<p>Adjust the details to see how your decision changes.</p>
+<div class="row intro"><div><h1>Worth the spend<span>?</span></h1>
+<p>Check your purchase, explore alternatives and decide at your own pace.</p></div>
+<span id="mode">Browser model</span></div>
 <div class="grid">
 <form id="details" class="card">
-<div class="row"><h2>Purchase details</h2><button type="reset" class="link">Reset example</button></div>
-<label>What are you considering?<input name="product" required maxlength="80" pattern=".*\S.*" value="Wireless headphones"></label>
+<div class="row"><h2><i data-icon="bag"></i>Purchase details</h2><button type="reset" class="link"><i data-icon="reset"></i>Reset</button></div>
+<label>Product name<input name="product" required maxlength="80" pattern=".*\S.*" value="Wireless headphones"></label>
 <div class="pair">
-<label>Price (₹)<input name="price" type="number" min="1" max="100000000" step="0.01" value="4999" required></label>
-<label>Available budget (₹)<input name="budget" type="number" min="1" max="100000000" step="0.01" value="10000" required></label>
+<label>Price<span class="cash">₹<input name="price" type="number" min="1" max="100000000" step="0.01" value="4999" required></span></label>
+<label>Available budget<span class="cash">₹<input name="budget" type="number" min="1" max="100000000" step="0.01" value="10000" required></span></label>
 </div>
-<label>How often will you use it? <output id="frequency"></output><input name="uses" type="range" min="1" max="30" value="8"></label>
+<label for="uses">Expected usage <output id="frequency"></output></label>
+<input id="uses" aria-label="Uses per month" name="uses" type="range" min="1" max="30" value="8">
 <div class="pair">
 <label>Similar items owned<input name="similar" type="number" min="0" max="100" value="1" required></label>
 <label>First considered<select name="timing"><option value="1">Today</option><option value="0.5">2–6 days ago</option><option value="0">A week ago or more</option></select></label>
 </div>
-<label>How important is it?<select name="need"><option value="0">Essential</option><option value="0.5" selected>Useful, but optional</option><option value="1">Just a treat</option></select></label>
+<fieldset><legend>How important is it?</legend><div class="segments">
+<label><input name="need" type="radio" value="0">Essential</label>
+<label><input name="need" type="radio" value="0.5" checked>Useful</label>
+<label><input name="need" type="radio" value="1">Just a treat</label></div></fieldset>
 </form>
 <aside class="card" aria-live="polite">
-<div class="row"><h2>Regret score</h2><small>SIMULATION</small></div>
-<div class="dial"><svg viewBox="0 0 220 120"><path d="M10 110a100 100 0 0 1 200 0"/><path id="meter" d="M10 110a100 100 0 0 1 200 0" pathLength="100"/></svg>
-<div><b id="score"></b> / 100</div></div>
-<h2 id="verdict"></h2>
+<div class="row"><h2><i data-icon="spark"></i>Regret score</h2><small>SIMULATION</small></div>
+<div class="reading"><div class="dial"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68"/><circle id="meter" cx="80" cy="80" r="68" pathLength="100"/></svg>
+<div><b id="score"></b>out of 100</div></div>
+<div><h2 id="verdict"></h2><p id="hint"></p></div></div>
 <div class="metrics"><div>Cost per use · 1 yr<b id="unit"></b></div><div>Budget after buy<b id="left"></b></div></div>
-<div class="eyebrow">TOP SCORE FACTORS</div><ul id="factors"></ul>
-<button form="details" class="primary">Save for 48 hours <span>→</span></button>
+<div class="eyebrow">BIGGEST INFLUENCES</div><ul id="factors"></ul>
+<button form="details" class="primary"><i data-icon="clock"></i>Save for 48 hours <span>→</span></button>
 </aside>
 </div>
-<p class="note">Trained on synthetic data. The score illustrates model behaviour and cannot predict your personal outcome.</p>
+<div class="row lab"><h2><i data-icon="layers"></i>What if?</h2><button id="undo" hidden>Undo change</button></div>
+<p>Try a scenario to see its effect on your score and cost per use.</p>
+<div id="scenarios"></div>
+<p class="note">This model uses synthetic data. Scores are illustrative and can’t predict your personal outcome.</p>
 </section>
 <section id="journal" hidden>
-<div class="eyebrow">DECISION JOURNAL</div><h1>Your purchases</h1>
+<h1>Decision journal</h1>
 <p>Revisit saved items after 48 hours and record how you feel.</p>
-<div class="card" id="summary"></div><div id="entries"></div>
+<div class="card" id="summary"></div>
+<div class="row filters"><select id="filter" aria-label="Filter journal"><option>All decisions</option><option>Waiting</option><option>Skipped</option><option>Bought</option><option>Worth it</option><option>Regretted</option></select><button id="export">Download journal ↓</button></div>
+<div id="entries"></div>
 <p class="note">Saved only in this browser. Clearing site data removes your journal.</p>
 </section>
 <section id="about" hidden>
@@ -138,6 +192,18 @@ function evaluatePurchase(item, weights) {
   const contributions = features.map((v,i) => v * weights[i]);
   const logit = contributions.reduce((a,b) => a + b);
   const score = Math.round(100 / (1 + Math.exp(-logit)));
+  const factors = explain(item, contributions.slice(1));
+  const verdict = price > budget ? 'Over budget' : score >= 70 ? 'Reconsider' :
+    score >= 35 ? 'Give it a day' : 'Low regret risk';
+  return {score, verdict, factors, impacts:contributions.slice(1), perUse:price / (12 * uses)};
+}
+function remaining(created, now = Date.now()) {
+  const minutes = Math.ceil((created + 48 * 3600000 - now) / 60000);
+  return minutes <= 0 ? 'Ready to review' : Math.floor(minutes/60)+'h '+minutes%60+'m left';
+}
+if (typeof module !== 'undefined') module.exports = {evaluatePurchase, remaining};
+
+function explain({price,budget,uses,similar,timing,need}, impacts) {
   const reasons = [
     'Price takes up ' + Math.round(price / budget * 100) + '% of your available budget.',
     'You expect to use it ' + uses + ' times a month.',
@@ -145,17 +211,18 @@ function evaluatePurchase(item, weights) {
     timing === 1 ? 'You first wanted it today.' : 'You’ve only considered it for a few days.',
     need === 1 ? 'It’s a treat.' : 'It would be useful, but you can do without it.'
   ];
-  const factors = reasons.map((text,i) => ({text, impact: contributions[i+1]}))
+  const factors = reasons.map((text,i) => ({text, impact: impacts[i]}))
     .filter(r => r.impact > 0).sort((a,b) => b.impact - a.impact);
-  const verdict = price > budget ? 'Over budget' : score >= 70 ? 'Reconsider' :
-    score >= 35 ? 'Give it a day' : 'Low regret risk';
-  return {score, verdict, factors, perUse:price / (12 * uses)};
+  return factors;
 }
-function remaining(created, now = Date.now()) {
-  const minutes = Math.ceil((created + 48 * 3600000 - now) / 60000);
-  return minutes <= 0 ? 'Ready to review' : Math.floor(minutes/60)+'h '+minutes%60+'m left';
+
+function simulate(item, weights) {
+  const scenarios = [{price:Math.max(1,Math.round(item.price*80)/100)},
+    {timing:0}, {uses:Math.min(30,item.uses*2)}].map(patch =>
+      ({...evaluatePurchase({...item,...patch},weights),patch}));
+  return {...evaluatePurchase(item,weights),scenarios};
 }
-if (typeof module !== 'undefined') module.exports = {evaluatePurchase, remaining};
+if (typeof module !== 'undefined') module.exports.simulate = simulate;
 
 </script>
 <script>
@@ -192,27 +259,111 @@ function element(tag,text) {
   el.textContent = text;
   return el;
 }
-function update() {
+const paths = {
+  bag:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3M9 14l2 2 4-4',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  book:'M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM3 18a3 3 0 0 1 3-3h14M8 8h7',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',
+  spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6M16 5h6',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  tag:'M3 3h9l10 10-9 9L3 12ZM8 8v.5',
+  chart:'M4 20V11M12 20V4M20 20V8'
+};
+function icon(name) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const pythonMode = document.documentElement?.dataset.python === 'true';
+let version = 0, current = null, previous = null;
+function apply(values) {
+  for (const [key,value] of Object.entries(values)) {
+    const input = form.elements.namedItem(key);
+    if (input && key !== 'reset') input.value = String(value);
+  }
+  update();
+}
+function comparisons(item,result) {
+  const box = byId('scenarios');
+  box.replaceChildren();
+  result?.scenarios.forEach(({patch,score,perUse},i)=>{
+    const btn = element('button','');
+    const delta = score-result.score;
+    const label = ['20% lower price','Wait a full week','Use it more'][i];
+    const detail = [money(patch.price || item.price),'7+ days considered',patch.uses+' uses / month'][i];
+    btn.innerHTML = '<i>'+icon(['tag','clock','chart'][i])+'</i>';
+    btn.append(element('b',label),element('span',detail+' · '+money(perUse)+'/use'),
+      element('em',score+'/100  ('+(delta>0?'+':'')+delta+' pts)'));
+    btn.disabled = Object.keys(patch).every(k=>item[k]===patch[k]);
+    btn.onclick = ()=>{
+      previous=item;
+      byId('undo').hidden=false;
+      apply(patch);
+      byId('check').scrollIntoView({behavior:'smooth'});
+    };
+    box.append(btn);
+  });
+}
+byId('undo').onclick = ()=>{
+  if (previous) apply(previous);
+  byId('undo').hidden=true;
+};
+async function update() {
+  const ticket=++version;
+  current=null;
   const item = Object.fromEntries(new FormData(form));
   for (const k in item) if (k !== 'product') item[k] = Number(item[k]);
   byId('frequency').textContent = item.uses + '× / month';
   const valid = form.checkValidity();
-  const result = valid ? evaluatePurchase(item, model.weights) : null;
-  byId('meter').style.strokeDasharray = (result?.score ?? 0) + ' 100';
-  byId('meter').style.stroke = result?.score >= 70 ? '#ffac8b' : result?.score >= 35 ? '#ffdc88' : '#d4fc88';
-  byId('score').textContent = result?.score ?? '–';
+  let result=null;
+  if (valid && pythonMode) {
+    try {
+      const response=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});
+      if (!response.ok) throw Error();
+      result=await response.json();
+      result.factors=explain(item,result.impacts);
+    } catch { result=null; }
+    if (version!==ticket) return;
+    byId('mode').textContent=result?'Python model':'Browser fallback';
+  }
+  if (valid && !result) result=simulate(item,model.weights);
+  const score=result?.score;
+  byId('meter').style.strokeDasharray = (score ?? 0) + ' 100';
+  byId('meter').style.stroke = score >= 70 ? '#ff968a' : score >= 35 ? '#ffcf82' : '#82f1ca';
+  byId('score').textContent = score ?? '–';
   byId('verdict').textContent = result?.verdict ?? 'Check your inputs';
+  byId('hint').textContent = !valid ? 'Complete each field to see a score.' :
+    item.price>item.budget ? money(item.price-item.budget)+' above your available budget.' :
+    score>=70 ? 'Could something you own do the same job?' :
+    score>=35 ? 'Pause for 24 hours and see if you still want it.' : 'It fits your budget and expected use.';
   byId('unit').textContent = valid ? money(result.perUse) : '–';
   byId('left').textContent = valid ? money(item.budget-item.price) : '–';
   byId('factors').replaceChildren(...(result?.factors ?? []).slice(0,2).map(r => element('li',r.text)));
-  return valid ? {...item, score:result.score} : null;
+  comparisons(item,result);
+  current=valid ? {...item,score} : null;
+  return current;
 }
 form.oninput = update;
-form.onreset = () => requestAnimationFrame(update);
+form.onreset = () => {byId('undo').hidden=true; requestAnimationFrame(update)};
+function record(item) {
+  if (!item) return;
+  byId('filter').value='All decisions';
+  if (save([{...item,created:Date.now(),status:'Waiting'}, ...entries])) show('journal');
+}
 form.onsubmit = e => {
   e.preventDefault();
-  const item = update();
-  if (item && save([{...item,created:Date.now(),status:'Waiting'}, ...entries])) show('journal');
+  if (current) record(current);
+  else update().then(record);
+};
+byId('filter').onchange=renderJournal;
+byId('export').onclick=()=>{
+  const link=element('a','');
+  link.download='purchase-journal.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 function renderJournal() {
   const list = byId('entries');
@@ -224,7 +375,13 @@ function renderJournal() {
   byId('summary').textContent = entries.length ?
     entries.length+' saved  ·  '+money(total)+' spent  ·  '+'Reviewed '+reviewed+'  ·  Regretted '+regrets :
     'Your journal is empty. Save a purchase to start a 48-hour pause.';
-  entries.forEach(entry => {
+  const skipped=entries.filter(e=>e.status==='Skipped').reduce((sum,e)=>sum+e.price,0);
+  if (entries.length) byId('summary').append(element('b',money(skipped)+' in skipped purchases'));
+  byId('export').disabled=!entries.length;
+  const filter=byId('filter').value;
+  const visible=entries.filter(e=>!filter || filter==='All decisions' || e.status===filter);
+  if (!visible.length && entries.length) list.append(element('p','No matching decisions.'));
+  visible.forEach(entry => {
     const card = element('div','');
     card.className = 'card';
     const heading = element('h2',entry.product+' · '+money(entry.price));
@@ -254,7 +411,13 @@ function renderJournal() {
       };
       dialog.showModal();
     };
-    card.append(remove);
+    const revisit=element('button','Recheck ↗');
+    revisit.onclick=()=>{
+      byId('undo').hidden=true;
+      show('check');
+      apply(entry);
+    };
+    card.append(revisit,remove);
     list.append(card);
   });
 }
